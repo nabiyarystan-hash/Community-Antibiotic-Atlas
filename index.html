@@ -1,113 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="kk">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Community Antibiotic Consumption Atlas of Kazakhstan</title>
-
-<link rel="stylesheet" href="style.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Қоғамдастықтағы антибиотиктерді тұтыну атласы</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f0f2f5;
+            color: #2c3e50;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .description {
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.6;
+        }
+        .controls {
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+        .controls label {
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        .controls select {
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            min-width: 200px;
+        }
+        iframe {
+            width: 100%;
+            height: 600px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .note {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #888;
+            text-align: center;
+        }
+        @media (max-width: 600px) {
+            .controls { flex-direction: column; align-items: stretch; }
+            .controls select { min-width: 100%; }
+        }
+    </style>
 </head>
-
-
 <body>
+<div class="container">
+    <h1>🏥 Қоғамдастықтағы антибиотиктерді тұтыну атласы</h1>
 
+    <div class="description">
+        <strong>Қазақстан өңірлері бойынша қоғамдастықтағы антибиотиктерді тұтынудың интерактивті атласы.</strong>
+        <br>
+        Тұтыну 1000 тұрғынға шаққандағы тәуліктік доза (C-DID/жыл) ретінде көрсетілген.
+    </div>
 
-<header>
+    <div class="controls">
+        <div>
+            <label for="antibioticSelect">💊 Антибиотик:</label>
+            <select id="antibioticSelect">
+                <option value="wU9FJ">Амоксициллин</option>
+                <option value="6Ff4p">Цефтриаксон</option>
+                <option value="x5jjt">Ципрофлоксацин</option>
+                <option value="RAWLL">Цефазолин</option>
+                <option value="ZxZEi">Азитромицин</option>
+                <option value="ZcVrk">Левофлоксацин</option>
+                <option value="cqeH8">Гентамицин</option>
+                <option value="zor1A">Доксициклин</option>
+                <option value="atoKM">Ампициллин</option>
+                <option value="z9KDz">Амоксициллин/Клавуланат</option>
+            </select>
+        </div>
+    </div>
 
-<h1>
-Community Antibiotic Consumption Atlas of Kazakhstan (2024)
-</h1>
+    <div id="mapContainer">
+        <iframe id="datawrapperMap" src="https://datawrapper.dwcdn.net/wU9FJ/5/" allowfullscreen></iframe>
+    </div>
 
-<p>
-Interactive atlas of community antibiotic consumption across regions of Kazakhstan.
-Consumption is presented as Community Defined Daily Doses per 1,000 inhabitants per year (C-DID/year).
-</p>
-
-</header>
-
-
-
-<main>
-
-
-<section>
-
-<h2>Select an antibiotic</h2>
-
-<select id="antibioticSelect">
-</select>
-
-</section>
-
-
-
-<section>
-
-<iframe
-id="mapFrame"
-width="100%"
-height="550"
-frameborder="0"
-scrolling="no">
-</iframe>
-
-</section>
-
-
-
-<section>
-
-<h2>Consumption data by region</h2>
-
-<div id="smallTable">
-
+    <div class="note">
+        Дереккөз: Қоғамдастықтағы антибиотиктерді тұтыну деректері, Қазақстан 2024
+    </div>
 </div>
 
-</section>
+<script>
+    const antibioticMap = {
+        'wU9FJ': 'https://datawrapper.dwcdn.net/wU9FJ/5/',
+        '6Ff4p': 'https://datawrapper.dwcdn.net/6Ff4p/3/',
+        'x5jjt': 'https://datawrapper.dwcdn.net/x5jjt/1/',
+        'RAWLL': 'https://datawrapper.dwcdn.net/RAWLL/2/',
+        'ZxZEi': 'https://datawrapper.dwcdn.net/ZxZEi/1/',
+        'ZcVrk': 'https://datawrapper.dwcdn.net/ZcVrk/1/',
+        'cqeH8': 'https://datawrapper.dwcdn.net/cqeH8/1/',
+        'zor1A': 'https://datawrapper.dwcdn.net/zor1A/1/',
+        'atoKM': 'https://datawrapper.dwcdn.net/atoKM/1/',
+        'z9KDz': 'https://datawrapper.dwcdn.net/z9KDz/1/'
+    };
 
-
-
-<section>
-
-<h2>Complete dataset</h2>
-
-<div id="fullTable">
-
-</div>
-
-</section>
-
-
-
-</main>
-
-
-
-<footer>
-
-<p>
-Source: Kazakhstan community antibiotic consumption data, 2024.
-</p>
-
-</footer>
-
-
-
-<!-- Сначала загружаем данные -->
-
-<script src="data.js"></script>
-
-<script src="tableData.js"></script>
-
-<!-- Потом логику -->
-
-<script src="script.js"></script>
-
+    document.getElementById('antibioticSelect').addEventListener('change', function() {
+        const selected = this.value;
+        const mapUrl = antibioticMap[selected];
+        document.getElementById('datawrapperMap').src = mapUrl;
+    });
+</script>
 
 </body>
-
 </html>
